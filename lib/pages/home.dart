@@ -1,19 +1,44 @@
 import 'package:awsome_places/constants/app_colors.dart';
+import 'package:awsome_places/constants/app_constants.dart';
 import 'package:awsome_places/constants/app_text_style.dart';
+import 'package:awsome_places/pages/cultural.dart';
+import 'package:awsome_places/pages/landmarks.dart';
+import 'package:awsome_places/pages/natural_wonders.dart';
+import 'package:awsome_places/pages/nightlife.dart';
+import 'package:awsome_places/pages/tour.dart';
 import 'package:awsome_places/widgets/reusable_container1.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  static const double _horizontalPadding = 20;
+  void _openPage(BuildContext context, Widget page) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  }
+
+  Widget _buildCategoryCard(
+    BuildContext context, {
+    required String title,
+    required Color color,
+    required Widget page,
+    TextStyle? textStyle,
+  }) {
+    return Expanded(
+      child: ReusableContainer1(
+        color: color,
+        title: title,
+        textStyle: textStyle,
+        onTap: () => _openPage(context, page),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 80,
-        titleSpacing: _horizontalPadding,
+        titleSpacing: AppConstants.horizontalPadding,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -32,7 +57,9 @@ class HomePage extends StatelessWidget {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: _horizontalPadding),
+            padding: const EdgeInsets.only(
+              right: AppConstants.horizontalPadding,
+            ),
             child: Container(
               width: 45,
               height: 45,
@@ -47,16 +74,16 @@ class HomePage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
-            _horizontalPadding,
+            AppConstants.horizontalPadding,
             12,
-            _horizontalPadding,
+            AppConstants.horizontalPadding,
             24,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Welcome to our travel app, your ultimate guide to discovering captivating destinations around the globe! Whether you're seeking the tranquility of scenic landscapes, the allure of historical landmarks, or the excitement of vibrant cities, our curated collection of places to visit offers something for every traveler.",
+                AppConstants.welcomeText,
                 style: AppTextStyles.regular15.copyWith(
                   color: AppColors.slateGray,
                 ),
@@ -82,36 +109,36 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(
-                    child: ReusableContainer1(
-                      color: AppColors.softPeriwinkle,
-                      title: 'Natural Wonders',
-                    ),
+                  _buildCategoryCard(
+                    context,
+                    title: 'Natural Wonders',
+                    color: AppColors.softPeriwinkle,
+                    page: const NaturalWonders(),
                   ),
                   const SizedBox(width: 16),
-                  Expanded(
-                    child: ReusableContainer1(
-                      color: AppColors.softPeriwinkle,
-                      title: 'Nightlife',
-                    ),
+                  _buildCategoryCard(
+                    context,
+                    title: 'Nightlife',
+                    color: AppColors.softPeriwinkle,
+                    page: const Nightlife(),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(
-                    child: ReusableContainer1(
-                      color: AppColors.iceBlue,
-                      title: 'Landmarks',
-                    ),
+                  _buildCategoryCard(
+                    context,
+                    title: 'Landmarks',
+                    color: AppColors.iceBlue,
+                    page: const Landmarks(),
                   ),
                   const SizedBox(width: 16),
-                  Expanded(
-                    child: ReusableContainer1(
-                      color: AppColors.iceBlue,
-                      title: 'Cultural',
-                    ),
+                  _buildCategoryCard(
+                    context,
+                    title: 'Cultural',
+                    color: AppColors.iceBlue,
+                    page: const Cultural(),
                   ),
                 ],
               ),
@@ -120,6 +147,7 @@ class HomePage extends StatelessWidget {
                 color: AppColors.brightYellow,
                 title: 'Book For A Ride Today!',
                 textStyle: AppTextStyles.bold20,
+                onTap: () => _openPage(context, const BookTour()),
               ),
             ],
           ),

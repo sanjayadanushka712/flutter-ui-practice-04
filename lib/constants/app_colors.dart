@@ -26,5 +26,18 @@ class AppColors {
   // Reds
   static const Color signalRed = Color(0xFFFF1E0F);
 
-  static Color? get slateGray => null;
+  //blue
+  static const Color royalBlue = Color(0xFF0029FF); // 100% opacity
+  static const Color royalBlue66 = Color(0xA80029FF); //66% opacity
+
+  // gray
+  static const Color lightGray = Color(0xFFCACACA); // 100% opacity
+  static const Color lightGray31 = Color(0x4FCACACA); // 31% opacity
+
+  static const Color crimsonRed = Color(0xFFC00C00); // 100% opacity
+  static const Color charcoal75 = Color(0xBF3B3636); // 75% opacity
+
+  static const Color slateGray = Color(0xFF3B3636);
+  static const Color amberOrange = Color(0xFFF5A623);
+  static const Color coralRed = Color(0xFFFF1E00);
 }
